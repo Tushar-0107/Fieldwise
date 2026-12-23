@@ -300,29 +300,22 @@ render();
 
 
 // Fieldwise interaction layer: progressive enhancements over the existing product UI.
-const fwUiState={drawerOpen:false,paletteOpen:false,lastFocus:null};
+const fwUiState={drawerOpen:false,lastFocus:null};
 function mountFieldwiseEnhancements(){
  const root=$('#app');if(!root)return;
- const top=$('.top-right');
- if(top&&!$('#fw-command-trigger')){
-  const trigger=document.createElement('button');trigger.id='fw-command-trigger';trigger.className='btn utility-btn fw-command-trigger';trigger.type='button';trigger.innerHTML='<span aria-hidden="true">⌘</span><span>Quick actions</span><kbd>Ctrl K</kbd>';trigger.setAttribute('aria-label','Open quick actions');
-  top.prepend(trigger);
- }
  if(!$('#fw-overlay-root')){
   const layer=document.createElement('div');layer.id='fw-overlay-root';
-  layer.innerHTML='<div class="fw-scrim" data-fw-close aria-hidden="true"></div><aside class="fw-inspector" id="fw-inspector" role="dialog" aria-modal="true" aria-labelledby="fw-inspector-title" aria-hidden="true"><div class="fw-inspector-head"><div><span class="eyebrow">FIELDWISE · FIELD DETAIL</span><h2 id="fw-inspector-title">Crop details</h2></div><button class="btn utility-btn" type="button" data-fw-close aria-label="Close details">×</button></div><div id="fw-inspector-content"></div></aside><div class="fw-palette-wrap" id="fw-palette-wrap" aria-hidden="true"><div class="fw-palette" role="dialog" aria-modal="true" aria-labelledby="fw-palette-title"><div class="fw-palette-head"><span id="fw-palette-title">Quick actions</span><kbd>ESC</kbd></div><label class="fw-palette-search"><span aria-hidden="true">⌕</span><input id="fw-palette-input" type="search" placeholder="Search pages and actions…" autocomplete="off"></label><div class="fw-palette-results" id="fw-palette-results"></div><p class="fw-palette-foot">Navigate Fieldwise · Press Enter to open</p></div></div></div>';
+  layer.innerHTML='<div class="fw-scrim" data-fw-close aria-hidden="true"></div><aside class="fw-inspector" id="fw-inspector" role="dialog" aria-modal="true" aria-labelledby="fw-inspector-title" aria-hidden="true"><div class="fw-inspector-head"><div><span class="eyebrow">FIELDWISE · FIELD DETAIL</span><h2 id="fw-inspector-title">Crop details</h2></div><button class="btn utility-btn" type="button" data-fw-close aria-label="Close details">×</button></div><div id="fw-inspector-content"></div></aside>';
   document.body.append(layer);
  }
  const chartNodes=root.querySelectorAll('.chart');chartNodes.forEach(node=>{if(!node.classList.contains('fw-chart-ready')){node.classList.add('fw-chart-ready');requestAnimationFrame(()=>node.classList.add('fw-chart-animate'))}});
  root.querySelectorAll('.bar span,.progress div').forEach(node=>{if(!node.classList.contains('fw-bar-ready')){const width=node.style.width;node.style.setProperty('--fw-bar-width',width||'0%');node.classList.add('fw-bar-ready');node.style.width='0%';requestAnimationFrame(()=>{node.style.width=width})}});
  root.querySelectorAll('.parcel-card,.crop-row').forEach(node=>{if(node.dataset.cropIndex!==undefined)node.title='Open crop allocation details'});
- updatePaletteResults('');
 }
 function closeFwOverlays(){
- const inspector=$('#fw-inspector'),palette=$('#fw-palette-wrap'),scrim=$('.fw-scrim');
- fwUiState.drawerOpen=false;fwUiState.paletteOpen=false;
+ const inspector=$('#fw-inspector'),scrim=$('.fw-scrim');
+ fwUiState.drawerOpen=false;
  if(inspector){inspector.classList.remove('is-open');inspector.setAttribute('aria-hidden','true')}
- if(palette){palette.classList.remove('is-open');palette.setAttribute('aria-hidden','true')}
  if(scrim)scrim.classList.remove('is-open');
  if(fwUiState.lastFocus?.isConnected)fwUiState.lastFocus.focus();
 }
@@ -339,25 +332,6 @@ function openCropInspector(index,trigger){
  '<a class="btn primary fw-inspector-link" href="#planner">Review crop plan <span aria-hidden="true">↗</span></a>';
  panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');$('.fw-scrim')?.classList.add('is-open');panel.querySelector('[data-fw-close]')?.focus();
 }
-const fwActions=[
- ...navs.filter(x=>x[0]!=='operator').map(([id,ic,label])=>({label,detail:'Open '+label.toLowerCase(),run:()=>location.hash=id})),
- {label:'Update farm details',detail:'Edit land, budget and water limits',run:()=>edit()},
- {label:'Save current plan',detail:'Add this plan to saved plans',run:()=>savePlan()},
- {label:'Sync account records',detail:'Sync when signed in and online',run:()=>syncBackend()},
- {label:'Download analysis PDF',detail:'Export current farm analysis',run:()=>downloadAnalysisPdf()}
-];
-function updatePaletteResults(query){
- const box=$('#fw-palette-results');if(!box)return;
- const q=String(query||'').trim().toLowerCase(),items=fwActions.filter(x=>(x.label+' '+x.detail).toLowerCase().includes(q));
- box.innerHTML=items.length?items.map((x,i)=>'<button type="button" class="fw-command-item" data-fw-command="'+fwActions.indexOf(x)+'"><span><strong>'+x.label+'</strong><small>'+x.detail+'</small></span><kbd>'+(i===0?'↵':'')+'</kbd></button>').join(''):'<p class="fw-no-results">No matching page or action.</p>';
-}
-function openCommandPalette(){
- fwUiState.lastFocus=document.activeElement;fwUiState.paletteOpen=true;const wrap=$('#fw-palette-wrap');if(!wrap)return;
- wrap.classList.add('is-open');wrap.setAttribute('aria-hidden','false');const input=$('#fw-palette-input');input.value='';updatePaletteResults('');input.focus();
-}
-function activateFwCommand(index){
- const item=fwActions[index];if(!item)return;closeFwOverlays();item.run();
-}
 function addPointerFeedback(e){
  const target=e.target.closest('.btn, .nav a, .mobile-dock a, .parcel-card, .scenario-option');if(!target||target.disabled||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const rect=target.getBoundingClientRect(),dot=document.createElement('span');dot.className='fw-pointer-flare';dot.style.left=(e.clientX-rect.left)+'px';dot.style.top=(e.clientY-rect.top)+'px';target.append(dot);setTimeout(()=>dot.remove(),520);
@@ -365,17 +339,13 @@ function addPointerFeedback(e){
 const renderWithEnhancements=render;
 render=function(){renderWithEnhancements();mountFieldwiseEnhancements()};
 document.addEventListener('click',e=>{
- const trigger=e.target.closest('#fw-command-trigger');if(trigger){openCommandPalette();return}
- const command=e.target.closest('[data-fw-command]');if(command){activateFwCommand(Number(command.dataset.fwCommand));return}
  if(e.target.closest('[data-fw-close]')){closeFwOverlays();return}
  const crop=e.target.closest('[data-crop-index]');if(crop){openCropInspector(Number(crop.dataset.cropIndex),crop);return}
 });
 document.addEventListener('keydown',e=>{
- if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCommandPalette();return}
- if(e.key==='Escape'&&(fwUiState.drawerOpen||fwUiState.paletteOpen)){e.preventDefault();closeFwOverlays();return}
+ if(e.key==='Escape'&&(fwUiState.drawerOpen)){e.preventDefault();closeFwOverlays();return}
  if(e.key==='Enter'||e.key===' '){const crop=e.target.closest?.('[data-crop-index]');if(crop){e.preventDefault();openCropInspector(Number(crop.dataset.cropIndex),crop)}}
 });
-document.addEventListener('input',e=>{if(e.target.id==='fw-palette-input')updatePaletteResults(e.target.value)});
 document.addEventListener('pointerdown',addPointerFeedback,{passive:true});
 document.addEventListener('click',e=>{if(e.target.closest('.fw-inspector-link'))closeFwOverlays()});
 mountFieldwiseEnhancements();
