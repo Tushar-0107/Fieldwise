@@ -112,7 +112,7 @@
 :root{
  --bg:#0b1110;--surface:#111b19;--surface-2:#162320;--surface-3:#1c2b26;
  --ink:#edf3ee;--muted:#9aaea3;--line:#293b34;--green:#8fbf78;--green-strong:#a5d18b;
- --lime:#c4d99b;--orange:#d7a36b;--white:#f5f8f5;--font:'DM Sans',sans-serif;
+ --lime:#c4d99b;--orange:#d7a36b;--white:#14211c;--font:'DM Sans',sans-serif;
  color-scheme:dark;
 }
 html,body{background:var(--bg);color:var(--ink)}
