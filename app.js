@@ -29,8 +29,8 @@ function button(text,act,primary=false,ic='arrow'){return`<button class="btn ${p
 function stat(label,value,unit,note,ic='chart'){return`<div class="stat"><div class="stat-top">${label}<span class="stat-icon">${icon(ic,16)}</span></div><div class="stat-value">${value}<em>${unit}</em></div><div class="stat-note">${note}</div></div>`}
 function panel(title,sub,body,link=''){return`<section class="panel"><div class="panel-head"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div>${link}</div>${body}</section>`}
 function noPlan(){return`<div class="panel empty">${icon('shield',35)}<h2 style="margin-top:16px">Your constraints need a second look.</h2><p>No full-area crop mix meets this budget and water allowance.<br>Try a smaller cultivated area or update the available resources.</p>${button('Edit farm constraints','edit',true,'settings')}</div>`}
-function fieldDiagram(p=plan.best){return `<div class="parcel-diagram" role="img" aria-label="Schematic crop allocation, not satellite imagery"><div class="parcel-heading"><span>FIELD PLAN / DEMO</span><span>${formatArea(state.area)}</span></div><div class="parcel-grid">${FW.crops.map((c,i)=>`<div class="parcel-card" style="--parcel:${c.color}"><span>${String(i+1).padStart(2,'0')}</span><strong>${c.name}</strong><small>${formatArea(p?.a?.[i]||0)}</small></div>`).join('')}</div><div class="parcel-caption">Illustrative crop allocation · not a satellite map</div></div>`}
-function allocation(p){let start=0;const grad=FW.crops.map((c,i)=>{let prev=start;start+=p.a[i]/state.area*100;return`${c.color} ${prev}% ${start}%`}).join(',');return`<div class="allocation"><div class="donut" style="background:conic-gradient(${grad})"><div class="donut-center"><strong>${(state.areaUnit==='acre'?state.area*areaFactor:state.area).toFixed(2)}</strong><span>${areaUnitName()} planned</span></div></div><div>${FW.crops.map((c,i)=>`<div class="crop-row"><span><i class="crop-dot" style="background:${c.color}"></i>${c.name}<br><small style="margin-left:15px">${i===0?'Pulse · lower water':i===1?'Cereal · stable demand':'Vegetable · higher volatility'}</small></span><span>${formatArea(p.a[i])}</span></div>`).join('')}</div></div><div class="allocation-footer"><span>${icon('shield',13)} ${plan.count} feasible crop mixes</span><span>Risk preference: ${state.risk}/100</span></div>`}
+function fieldDiagram(p=plan.best){return `<div class="parcel-diagram" role="img" aria-label="Schematic crop allocation, not satellite imagery"><div class="parcel-heading"><span>FIELD PLAN / DEMO</span><span>${formatArea(state.area)}</span></div><div class="parcel-grid">${FW.crops.map((c,i)=>`<div class="parcel-card" data-crop-index="${i}" role="button" tabindex="0" aria-label="Inspect ${c.name} allocation" style="--parcel:${c.color}"><span>${String(i+1).padStart(2,'0')}</span><strong>${c.name}</strong><small>${formatArea(p?.a?.[i]||0)}</small></div>`).join('')}</div><div class="parcel-caption">Illustrative crop allocation · not a satellite map</div></div>`}
+function allocation(p){let start=0;const grad=FW.crops.map((c,i)=>{let prev=start;start+=p.a[i]/state.area*100;return`${c.color} ${prev}% ${start}%`}).join(',');return`<div class="allocation"><div class="donut" style="background:conic-gradient(${grad})"><div class="donut-center"><strong>${(state.areaUnit==='acre'?state.area*areaFactor:state.area).toFixed(2)}</strong><span>${areaUnitName()} planned</span></div></div><div>${FW.crops.map((c,i)=>`<div class="crop-row" data-crop-index="${i}" role="button" tabindex="0" aria-label="Inspect ${c.name} allocation"><span><i class="crop-dot" style="background:${c.color}"></i>${c.name}<br><small style="margin-left:15px">${i===0?'Pulse · lower water':i===1?'Cereal · stable demand':'Vegetable · higher volatility'}</small></span><span>${formatArea(p.a[i])}</span></div>`).join('')}</div></div><div class="allocation-footer"><span>${icon('shield',13)} ${plan.count} feasible crop mixes</span><span>Risk preference: ${state.risk}/100</span></div>`}
 function chart(p){const vals=[0,.14,.33,.51,.66,.81,1],low=p.p10,high=p.p90,mean=p.mean,max=Math.max(high,1);const points=v=>vals.map((x,i)=>`${40+i*70},${157-v*x/max*125}`).join(' ');return`<svg class="chart" viewBox="0 0 490 190" role="img" aria-label="Illustrative cumulative profit range through the season; not a monthly cash flow"><g stroke="#eef0e9" stroke-dasharray="3 4"><path d="M40 25h420M40 70h420M40 115h420M40 157h420"/></g><g fill="#9ca391" font-size="9"><text x="0" y="29">${Math.round(max/1000)}k</text><text x="0" y="75">${Math.round(max/2000)}k</text><text x="10" y="158">0</text></g><polygon points="${points(high)} ${vals.map((x,i)=>`${460-i*70},${157-low*vals[6-i]/max*125}`).join(' ')}" fill="#eaf0dd"/><polyline points="${points(low)}" fill="none" stroke="#b6c593" stroke-dasharray="4 4"/><polyline points="${points(high)}" fill="none" stroke="#c5d3ad"/><polyline points="${points(mean)}" fill="none" stroke="#658452" stroke-width="2.6"/><circle cx="460" cy="${157-mean/max*125}" r="4" fill="#658452"/></svg>`}
 function featuredPanel(title,sub,body,link=''){return panel(title,sub,body,link).replace('<section class="panel">','<section class="panel featured-panel">')}
 function workspaceBillingWidget(){const due=bills.reduce((n,b)=>n+Math.max(0,Number(b.amount||0)-(b.payments||[]).reduce((x,p)=>x+Number(p.amount||0),0)),0),open=bills.filter(b=>Number(b.amount||0)>(b.payments||[]).reduce((x,p)=>x+Number(p.amount||0),0)),next=open.filter(b=>b.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0];return `<section class="panel billing-snapshot"><div class="billing-snapshot-copy"><span class="eyebrow">WORKSPACE · BILLING</span><h2>Farm payments at a glance</h2><p>${open.length?`${open.length} bill${open.length===1?'':'s'} open${next?` · next due ${new Date(next.dueDate+'T00:00:00').toLocaleDateString(localeForUI(),{day:'numeric',month:'short'})}`:''}`:'Your bill book is ready when you need it.'}</p></div><div class="billing-snapshot-total"><small>OUTSTANDING</small><strong>${money(due)}</strong></div><a class="btn primary" href="#billing">Open bills ${icon('arrow',13)}</a></section>`}
@@ -297,3 +297,85 @@ Object.assign(localeDictionaries.hi,{'Money & bills':'पैसा और बि
 
 // Compact repeated notices; detailed privacy behavior remains in Sync and account controls.
 render();
+
+
+// Fieldwise interaction layer: progressive enhancements over the existing product UI.
+const fwUiState={drawerOpen:false,paletteOpen:false,lastFocus:null};
+function mountFieldwiseEnhancements(){
+ const root=$('#app');if(!root)return;
+ const top=$('.top-right');
+ if(top&&!$('#fw-command-trigger')){
+  const trigger=document.createElement('button');trigger.id='fw-command-trigger';trigger.className='btn utility-btn fw-command-trigger';trigger.type='button';trigger.innerHTML='<span aria-hidden="true">⌘</span><span>Quick actions</span><kbd>Ctrl K</kbd>';trigger.setAttribute('aria-label','Open quick actions');
+  top.prepend(trigger);
+ }
+ if(!$('#fw-overlay-root')){
+  const layer=document.createElement('div');layer.id='fw-overlay-root';
+  layer.innerHTML='<div class="fw-scrim" data-fw-close aria-hidden="true"></div><aside class="fw-inspector" id="fw-inspector" role="dialog" aria-modal="true" aria-labelledby="fw-inspector-title" aria-hidden="true"><div class="fw-inspector-head"><div><span class="eyebrow">FIELDWISE · FIELD DETAIL</span><h2 id="fw-inspector-title">Crop details</h2></div><button class="btn utility-btn" type="button" data-fw-close aria-label="Close details">×</button></div><div id="fw-inspector-content"></div></aside><div class="fw-palette-wrap" id="fw-palette-wrap" aria-hidden="true"><div class="fw-palette" role="dialog" aria-modal="true" aria-labelledby="fw-palette-title"><div class="fw-palette-head"><span id="fw-palette-title">Quick actions</span><kbd>ESC</kbd></div><label class="fw-palette-search"><span aria-hidden="true">⌕</span><input id="fw-palette-input" type="search" placeholder="Search pages and actions…" autocomplete="off"></label><div class="fw-palette-results" id="fw-palette-results"></div><p class="fw-palette-foot">Navigate Fieldwise · Press Enter to open</p></div></div></div>';
+  document.body.append(layer);
+ }
+ const chartNodes=root.querySelectorAll('.chart');chartNodes.forEach(node=>{if(!node.classList.contains('fw-chart-ready')){node.classList.add('fw-chart-ready');requestAnimationFrame(()=>node.classList.add('fw-chart-animate'))}});
+ root.querySelectorAll('.bar span,.progress div').forEach(node=>{if(!node.classList.contains('fw-bar-ready')){const width=node.style.width;node.style.setProperty('--fw-bar-width',width||'0%');node.classList.add('fw-bar-ready');node.style.width='0%';requestAnimationFrame(()=>{node.style.width=width})}});
+ root.querySelectorAll('.parcel-card,.crop-row').forEach(node=>{if(node.dataset.cropIndex!==undefined)node.title='Open crop allocation details'});
+ updatePaletteResults('');
+}
+function closeFwOverlays(){
+ const inspector=$('#fw-inspector'),palette=$('#fw-palette-wrap'),scrim=$('.fw-scrim');
+ fwUiState.drawerOpen=false;fwUiState.paletteOpen=false;
+ if(inspector){inspector.classList.remove('is-open');inspector.setAttribute('aria-hidden','true')}
+ if(palette){palette.classList.remove('is-open');palette.setAttribute('aria-hidden','true')}
+ if(scrim)scrim.classList.remove('is-open');
+ if(fwUiState.lastFocus?.isConnected)fwUiState.lastFocus.focus();
+}
+function openCropInspector(index,trigger){
+ const crop=FW.crops[index],p=plan.best;if(!crop||!p)return;
+ fwUiState.lastFocus=trigger||document.activeElement;fwUiState.drawerOpen=true;
+ const area=Number(p.a[index]||0),econ=FW.cropEconomics(crop,index,state),water=area*crop.water,cost=area*econ.cost,yieldTotal=area*Number(p.yields[index]||0);
+ const panel=$('#fw-inspector'),content=$('#fw-inspector-content');if(!panel||!content)return;
+ $('#fw-inspector-title').textContent=crop.name;
+ content.innerHTML='<div class="fw-crop-hero" style="--crop-color:'+crop.color+'"><span class="fw-crop-mark">'+String(crop.short||crop.name.slice(0,2)).toUpperCase()+'</span><div><strong>'+crop.name+'</strong><small>Illustrative crop allocation</small></div></div>'+
+ '<div class="fw-inspector-metrics"><div><small>Planned land</small><strong>'+formatArea(area)+'</strong></div><div><small>Season water</small><strong>'+num(water)+' m³</strong></div><div><small>Modeled cost</small><strong>'+money(cost)+'</strong></div><div><small>Example yield</small><strong>'+num(yieldTotal)+' q</strong></div></div>'+
+ '<section class="fw-inspector-section"><h3>Planning assumptions</h3><div class="metric-list"><div><span>Example yield / ha</span><strong>'+num(crop.yield)+' q</strong></div><div><span>Price assumption / q</span><strong>'+money(econ.price)+'</strong></div><div><span>Cost assumption / ha</span><strong>'+money(econ.cost)+'</strong></div><div><span>Example cycle</span><strong>'+crop.days+' days</strong></div></div></section>'+
+ '<p class="notice amber">These are synthetic demonstration values, not a crop recommendation. Verify local suitability, prices and costs before spending.</p>'+
+ '<a class="btn primary fw-inspector-link" href="#planner">Review crop plan <span aria-hidden="true">↗</span></a>';
+ panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');$('.fw-scrim')?.classList.add('is-open');panel.querySelector('[data-fw-close]')?.focus();
+}
+const fwActions=[
+ ...navs.filter(x=>x[0]!=='operator').map(([id,ic,label])=>({label,detail:'Open '+label.toLowerCase(),run:()=>location.hash=id})),
+ {label:'Update farm details',detail:'Edit land, budget and water limits',run:()=>edit()},
+ {label:'Save current plan',detail:'Add this plan to saved plans',run:()=>savePlan()},
+ {label:'Sync account records',detail:'Sync when signed in and online',run:()=>syncBackend()},
+ {label:'Download analysis PDF',detail:'Export current farm analysis',run:()=>downloadAnalysisPdf()}
+];
+function updatePaletteResults(query){
+ const box=$('#fw-palette-results');if(!box)return;
+ const q=String(query||'').trim().toLowerCase(),items=fwActions.filter(x=>(x.label+' '+x.detail).toLowerCase().includes(q));
+ box.innerHTML=items.length?items.map((x,i)=>'<button type="button" class="fw-command-item" data-fw-command="'+fwActions.indexOf(x)+'"><span><strong>'+x.label+'</strong><small>'+x.detail+'</small></span><kbd>'+(i===0?'↵':'')+'</kbd></button>').join(''):'<p class="fw-no-results">No matching page or action.</p>';
+}
+function openCommandPalette(){
+ fwUiState.lastFocus=document.activeElement;fwUiState.paletteOpen=true;const wrap=$('#fw-palette-wrap');if(!wrap)return;
+ wrap.classList.add('is-open');wrap.setAttribute('aria-hidden','false');const input=$('#fw-palette-input');input.value='';updatePaletteResults('');input.focus();
+}
+function activateFwCommand(index){
+ const item=fwActions[index];if(!item)return;closeFwOverlays();item.run();
+}
+function addPointerFeedback(e){
+ const target=e.target.closest('.btn, .nav a, .mobile-dock a, .parcel-card, .scenario-option');if(!target||target.disabled||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const rect=target.getBoundingClientRect(),dot=document.createElement('span');dot.className='fw-pointer-flare';dot.style.left=(e.clientX-rect.left)+'px';dot.style.top=(e.clientY-rect.top)+'px';target.append(dot);setTimeout(()=>dot.remove(),520);
+}
+const renderWithEnhancements=render;
+render=function(){renderWithEnhancements();mountFieldwiseEnhancements()};
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('#fw-command-trigger');if(trigger){openCommandPalette();return}
+ const command=e.target.closest('[data-fw-command]');if(command){activateFwCommand(Number(command.dataset.fwCommand));return}
+ if(e.target.closest('[data-fw-close]')){closeFwOverlays();return}
+ const crop=e.target.closest('[data-crop-index]');if(crop){openCropInspector(Number(crop.dataset.cropIndex),crop);return}
+});
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCommandPalette();return}
+ if(e.key==='Escape'&&(fwUiState.drawerOpen||fwUiState.paletteOpen)){e.preventDefault();closeFwOverlays();return}
+ if(e.key==='Enter'||e.key===' '){const crop=e.target.closest?.('[data-crop-index]');if(crop){e.preventDefault();openCropInspector(Number(crop.dataset.cropIndex),crop)}}
+});
+document.addEventListener('input',e=>{if(e.target.id==='fw-palette-input')updatePaletteResults(e.target.value)});
+document.addEventListener('pointerdown',addPointerFeedback,{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('.fw-inspector-link'))closeFwOverlays()});
+mountFieldwiseEnhancements();
