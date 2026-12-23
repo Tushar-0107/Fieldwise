@@ -379,3 +379,9 @@ document.addEventListener('input',e=>{if(e.target.id==='fw-palette-input')update
 document.addEventListener('pointerdown',addPointerFeedback,{passive:true});
 document.addEventListener('click',e=>{if(e.target.closest('.fw-inspector-link'))closeFwOverlays()});
 mountFieldwiseEnhancements();
+
+document.addEventListener('click',async e=>{
+ const button=e.target.closest('[data-act="sync"]');if(!button||button.disabled)return;
+ const original=button.innerHTML;button.disabled=true;button.classList.add('is-loading');button.innerHTML='<span class="fw-sync-spinner" aria-hidden="true"></span> Syncing';
+ try{await syncBackend()}finally{if(button.isConnected){button.disabled=false;button.classList.remove('is-loading');button.innerHTML=original}}
+});
