@@ -246,3 +246,66 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .btn:not(:disabled):active{transform:translateY(1px)}
 .panel-head h2,.panel h2{color:#e9f2eb}
 small{color:#9aada1}
+
+
+/* Module-specific dark surfaces: no pale panels remain in secondary screens. */
+body{background:var(--bg)}
+h1,h2,h3{color:var(--ink)}
+.featured-panel{background:#17261e;border-color:#35513b;box-shadow:none}
+.featured-panel>.panel-head h2{color:#e7f0e5}
+.billing-snapshot{background:#193326;border-color:#3a5a40;color:#edf5ed;box-shadow:none}
+.billing-snapshot .btn.primary{background:#b5d597;border-color:#b5d597;color:#142116}
+.weather-chip{background:#1b2d2a;border-color:#314842;color:#e3eeeb}
+.language-wrap select{background:#111d18!important;color:var(--ink)!important;border-color:#34483d!important}
+.public-badge{background:#1c3034;color:#a8d7dc;border:1px solid #35565a}
+.plan-card{background:#131f1a;border-color:var(--line);color:var(--ink);box-shadow:none}
+.subscription-metrics>div{background:#1a2921;border-color:#33483a}
+.subscription-metrics .positive-card{background:#20352a;border-color:#3e6042}
+.subscription-metrics .positive-card strong{color:#b8d99b}
+.subscription-metrics .negative-card,.negative-card{background:#35271f;border-color:#604332;color:#f0d4c4}
+.weather-check-card{background:#182c2c;border-color:#31504b;color:#e2efea}
+.weather-symbol{background:#264346;color:#a8d9d0}
+.weather-check-tags span{background:#172a28;border-color:#34514d;color:#b6d1ca}
+.action-why{color:#c1d9bf}
+.action-done{color:#b8d79c}
+.evidence-card{background:#14211b;border-color:#33483a}
+.evidence-grid>div{background:#1b2a22}
+.evidence-grid strong{color:#d8e8d8}
+.privacy-callout{background:#1a2b20;border-color:#35503a;color:#c3dabe}
+.scenario-option{background:#14211c;border-color:#34483b;color:var(--ink)}
+.scenario-option-title{color:#dcebdd}
+.season-stage{background:#14211c;border-color:#34483b;color:var(--ink)}
+.season-stage.is-done{background:#1c3023;border-color:#5b8050}
+.season-stage.is-done .season-number{color:#c2dfa8}
+.access-check{background:#0b1110;color:var(--ink)}
+.mobile-dock{background:#0d1714;border-color:var(--line);box-shadow:0 -8px 25px #0004}
+.mobile-dock a{color:#9aada1}
+.mobile-dock a.active{background:#20352a;color:#c0dda5}
+.farmer-action.is-done{background:#1a2b20}
+.utility-btn{background:#17231f;color:var(--ink);border-color:#34483d}
+.utility-btn[aria-pressed="true"]{background:#253b2d;border-color:#6c965d}
+.sync-now{color:#b9d99b}
+.setup-prompt{background:#19291f;border-color:#3e5038;border-left-color:#d3a765}
+.today-count{color:#c4d9ae}
+.today-count span{background:#24372a;color:#c9dfb4}
+.resting-action{background:#1b2a22;color:#dce8df}
+.weather-source{background:#17241d;color:#b8d4a0}
+.plain-details{background:#1a2921;color:var(--ink)}
+.plain-details summary{color:#bdd9a6}
+.actual-card{background:#17251e;border-color:#34483b;color:var(--ink)}
+.journal-entry{background:#14211c;border-color:#33473a;color:var(--ink)}
+.journal-facts span{background:#22372a;color:#c3ddb2}
+.form-grid textarea{background:#0d1714;border-color:#34483d;color:var(--ink)}
+.overview-greeting{background:#1b2b21;border-color:#354d39;color:#dce9da}
+.overview-greeting h2{color:#e3efe0}
+.overview-metric{background:#14211c;border-color:var(--line)}
+.overview-metric strong{color:#e1eee0}
+.overview-crop{background:#17251e;border-color:#34483a;color:#e0ece1}
+.farm-setup-note,.profile-form small,.evidence-score span{color:var(--muted)}
+.action-open:hover{background:#1f3227}
+.action-status{color:#bcd8a5}
+.overview-greeting>span:nth-child(2){color:#b4c6b8}
+#privacy-hint{color:var(--muted)}
+@media(max-width:900px){
+ .sidebar{background:#0d1714;border-color:var(--line)}
+}
