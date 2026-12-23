@@ -211,3 +211,33 @@ input:focus,select:focus{border-color:#779779;box-shadow:0 0 0 3px rgba(119,151,
 @media(prefers-reduced-motion:reduce){
  .overview-crop,.resource-meter-track span{transition:none}
 }
+
+
+/* Small contextual popovers and loading skeletons */
+.panel-head-actions{display:flex;align-items:center;gap:14px}
+.info-trigger{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid #dce5da;border-radius:50%;background:#f7faf6;color:#54745a;font:700 12px var(--font);cursor:pointer}
+.info-trigger:hover{background:#eaf2e8;border-color:#b8cdb7}
+.info-trigger:focus-visible{outline:3px solid #a9c09e;outline-offset:2px}
+.fw-popover-content{position:fixed;inset:auto 18px 18px auto;margin:0;max-width:min(330px,calc(100vw - 32px));padding:16px;border:1px solid #dce5da;border-radius:11px;background:#fff;color:#26382f;box-shadow:0 14px 40px rgba(29,54,37,.16);font:12px/1.55 var(--font)}
+.fw-popover-content::backdrop{background:rgba(24,39,28,.08)}
+.fw-popover-content strong{display:block;margin-bottom:5px;font-size:13px;color:#244d3b}
+.fw-popover-content p{margin:0;color:#68766d;font-size:12px}
+.weather-loading{padding:23px}
+.weather-loading-heading{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px}
+.skeleton-line{display:block;height:9px;width:100%;border-radius:99px;background:linear-gradient(90deg,#edf1eb 25%,#f7f9f6 45%,#edf1eb 65%);background-size:220% 100%;animation:fw-skeleton-shimmer 1.35s ease-in-out infinite}
+.skeleton-short{width:38%}
+.skeleton-mid{width:68%}
+.skeleton-tiny{width:24%}
+.skeleton-value{height:24px;width:52%}
+.weather-skeleton-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:22px}
+.weather-skeleton-metric,.weather-skeleton-day{display:grid;align-content:start;gap:12px;padding:14px;border:1px solid #e8ede6;border-radius:9px;background:#fbfcfa}
+.weather-skeleton-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.weather-skeleton-day{gap:11px;padding:13px 10px}
+@keyframes fw-skeleton-shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media(max-width:650px){
+ .panel-head-actions{gap:9px}
+ .weather-skeleton-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .weather-skeleton-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .weather-skeleton-day:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){.skeleton-line{animation:none}}
