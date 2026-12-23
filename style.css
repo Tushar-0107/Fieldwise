@@ -366,3 +366,21 @@ h1,h2,h3{color:var(--ink)}
 @keyframes fw-spin{to{transform:rotate(360deg)}}
 .btn.is-loading{opacity:.8;cursor:progress}
 @media(prefers-reduced-motion:reduce){.fw-sync-spinner{animation:none;border-right-color:#6e866f}}
+
+
+/* FieldWise two-colour identity */
+:root{--bg:#E5E8CE;--surface:#E5E8CE;--surface-2:#E5E8CE;--surface-3:#E5E8CE;--ink:#789575;--muted:#789575;--line:#789575;--green:#789575;--green-strong:#789575;--lime:#789575;--orange:#789575;color-scheme:light}
+html,body{background:#E5E8CE!important;color:#789575!important}
+body,.main,.content,.sidebar,.topbar,.mobile-dock,.panel,.stat,.mini-card,.scenario-card,.hero,.hero-art,.featured-panel,.billing-snapshot,.plan-card,.overview-greeting,.overview-metric,.overview-crop,.weather-day,.weather-chip,.forecast-panel,.weather-metrics>div,.water-crop-metrics>div,.forecast-day,.forecast-hour,.evidence-row,.subscription-metrics>div,.evidence-card,.evidence-grid>div,.privacy-callout,.scenario-option,.season-stage,.actual-card,.journal-entry,.field-note,.setup-prompt,.result-band,.resting-action,.plain-details,.fw-inspector,.fw-crop-hero,.fw-inspector-metrics>div{background:#E5E8CE!important;color:#789575!important;border-color:#789575!important;box-shadow:none}
+button,.btn,.utility-btn,.nav a,.mobile-dock a,.tabs,.tabs button,.pill,.badge,input:not([type=range]):not([type=checkbox]),select,textarea,.economics-form input,.economics-form select,.profile-form input,.profile-form select,.close,.map-tag,.action-icon,.stat-icon{background:#E5E8CE!important;color:#789575!important;border-color:#789575!important}
+.btn.primary,.btn.light,.nav a.active,.tabs button.active,.mobile-dock a.active,.notice,.notice.amber,.badge.amber,.today-count span{background:#789575!important;color:#E5E8CE!important;border-color:#789575!important}
+.btn.primary:hover,.btn.light:hover,.nav a:hover,.mobile-dock a:hover,.tabs button:hover,.scenario-option:hover,.stat:hover,.panel:hover{background:#789575!important;color:#E5E8CE!important;border-color:#789575!important}
+h1,h2,h3,h4,p,span,strong,small,label,summary,th,td,li,a,svg,.panel-head p,.tiny,.stat-note,.footer,.breadcrumbs,.eyebrow,.heading p{color:#789575}
+input::placeholder,textarea::placeholder{color:#789575!important;opacity:.8}
+input:focus,select:focus,textarea:focus{border-color:#789575!important;box-shadow:0 0 0 3px #78957530!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #789575;outline-offset:3px}
+#toast{background:#789575!important;color:#E5E8CE!important}
+.fw-inspector{background:#E5E8CE!important;color:#789575!important}
+.fw-crop-mark{background:#789575!important;color:#E5E8CE!important}
+.fw-scrim{background:#78957555}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
