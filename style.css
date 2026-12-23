@@ -106,3 +106,143 @@
 .forecast-hour-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.forecast-hour{display:flex;flex-direction:column;gap:5px;padding:12px;background:#f5f6f1;border:1px solid #e8e9e3;border-radius:10px}.forecast-hour>span{font-size:20px;font-weight:700;color:#285640}.forecast-hour small{font-size:11px;color:#667568;line-height:1.35}.economics-form input,.economics-form select{width:100%;min-height:42px;padding:9px;border:1px solid #d8ddce;border-radius:8px;background:white;font:inherit}.economics-form table{min-width:620px}.control output{font-weight:700;color:#285640}.plain-details{margin-top:8px}.plain-details summary{cursor:pointer}@media(max-width:760px){.forecast-hour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .evidence-score{display:flex;align-items:baseline;gap:12px;padding:16px 0}.evidence-score strong{font-size:38px;color:#285640}.evidence-score span{color:#667568}.evidence-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.evidence-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#f5f6f1;border-radius:9px}.evidence-row>div{display:flex;flex-direction:column;gap:4px}.evidence-row small{font-size:12px;color:#667568}.evidence-row>strong{white-space:nowrap;color:#285640;font-size:13px}@media(max-width:640px){.evidence-list{grid-template-columns:1fr}.evidence-row{padding:10px}}
+
+
+/* FieldWise Dark Fieldwork System — competition redesign */
+:root{
+ --bg:#0b1110;--surface:#111b19;--surface-2:#162320;--surface-3:#1c2b26;
+ --ink:#edf3ee;--muted:#9aaea3;--line:#293b34;--green:#8fbf78;--green-strong:#a5d18b;
+ --lime:#c4d99b;--orange:#d7a36b;--white:#f5f8f5;--font:'DM Sans',sans-serif;
+ color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--ink)}
+body{background:radial-gradient(ellipse at 78% -10%,#1e3a2d 0,transparent 34%),var(--bg);color:var(--ink)}
+.sidebar{background:#0d1714;border-color:var(--line);box-shadow:14px 0 38px #0002}
+.brand{color:#f0f6f0}
+.brand-mark{background:#244733;color:#d8edc4}
+.nav-label{color:#71877b}
+.nav a{color:#a0b2a7}
+.nav a:hover{background:#182820;color:#dff0dc}
+.nav a.active{background:#274a35;color:#e7f4df;box-shadow:inset 3px 0 var(--green)}
+.nav .num{border-color:#52765c;color:#b8d4ac}
+.field-note{background:#17251e;color:#dce8dc;border:1px solid #2c4033}
+.profile{border-color:var(--line)}
+.avatar{background:#294334;color:#d8ead4}
+.main{background:transparent}
+.topbar{background:#0e1815eF;border-color:var(--line);backdrop-filter:blur(14px);color:var(--muted)}
+.breadcrumbs{color:#80958a}.breadcrumbs strong{color:var(--ink)}
+.badge{background:#20362a;color:#b7d49f;border:1px solid #35533c}
+.badge.amber{background:#392c20;color:#e2b77e;border-color:#5b452e}
+.content{max-width:1580px}
+.eyebrow{color:#9cbd83}
+.heading p,.action-context{color:var(--muted)}
+.btn{background:#17231f;color:var(--ink);border-color:#34483d}
+.btn:hover{background:#21332a}
+.btn.primary{background:#9fc987;color:#102017;border-color:#9fc987}
+.btn.primary:hover{background:#b0d99a}
+.btn.light{background:#344b32;color:#e7f1de;border-color:#526c48}
+.hero{background:#152a20;border:1px solid #34513a;box-shadow:0 18px 48px #0003}
+.hero-art{background:#203a2c}
+.hero .eyebrow{color:#b8d89c}
+.hero p{color:#c0cec2}
+.map-tag{background:#0c1912e8;border-color:#59714f;color:#dfebd4}
+.stat,.panel,.mini-card,.scenario-card{background:linear-gradient(155deg,#14211d,#111a17);border-color:var(--line);box-shadow:0 12px 32px #0002;color:var(--ink)}
+.stat-top,.stat-note,.crop-row small,.allocation-footer{color:var(--muted)}
+.stat-icon,.action-icon{background:#203128;color:#a9ce91}
+.stat-note b,.positive{color:#a6ce8b}
+.grid,.stats{gap:16px}
+.panel{border-radius:12px}
+.panel-head p,.tiny{color:var(--muted)}
+.text-link{color:#b4d99b}
+.donut:before{background:#14211d}
+.crop-row{border-color:#26372f;color:#dfe9e1}
+.crop-row small{color:#93a89a}
+.allocation-footer{border-color:var(--line)}
+.action{border-color:#293a32}
+.action-icon.amber{background:#392c20;color:#e3b97e}
+.action .arrow{color:#96a99b}
+.chart-labels,.legend{color:#9aab9e}
+.weather-day{background:#121e1a;border-color:var(--line);color:var(--ink)}
+.weather-day:first-child{background:#203328;border-color:#476344}
+.weather-day svg{color:#d4b779}
+.notice{background:#1c2b22;color:#bad29e;border:1px solid #304632}
+.notice.amber{background:#32271c;color:#e1bb85;border-color:#57432c}
+.footer{border-color:var(--line);color:#819489}
+table{color:var(--ink)}
+th{background:#19251f;color:#a1b2a6}
+td{border-color:#293a32}
+.negative{color:#e1a27d}
+input:not([type=range]):not([type=checkbox]),select,.profile-form input,.profile-form select,.economics-form input,.economics-form select{
+ background:#0d1714;color:var(--ink);border-color:#34483d
+}
+input::placeholder{color:#74877b}
+input:focus,select:focus{border-color:#91be79;box-shadow:0 0 0 3px #8fbf781c}
+input[type=range]{accent-color:#a4ce88}
+.control output{color:#b9d79f}
+.tabs{background:#1a2921}
+.tabs button{color:#a1b3a6}
+.tabs button.active{background:#304733;color:#e7f2df;box-shadow:none}
+.pill,.seed{background:#24352a;color:#c3d8ae}
+.metric-list div{border-color:var(--line)}
+.steps .step{border-color:#52724d}
+.timeline>div{border-color:#49624a}
+.timeline>div:before{background:#a5cb86}
+#toast{background:#c0dcaa;color:#132018;box-shadow:0 12px 30px #0005}
+dialog{background:#13201b;color:var(--ink);border:1px solid #3a5043}
+dialog p{color:var(--muted)}
+dialog::backdrop{background:#020806c9}
+.close{background:#26382d;color:#d5e7d2}
+.progress{background:#27372e}.progress div{background:#a5ca86}
+.result-band{background:#203329;color:#e5efe1;border:1px solid #38513b}
+.bar{background:#24332a}.bar span{background:#9abd78}.bar span.orange{background:#d2a66b}
+.field-map{border:1px solid #344a3c}
+.weather-empty-icon{background:#20362b;color:#a7d2a3}
+.forecast-panel{background:linear-gradient(135deg,#1a2b22,#14221c);border-color:#354a39}
+.weather-metrics>div,.water-crop-metrics>div,.forecast-day,.forecast-hour,.evidence-row{
+ background:#1b2a22;border:1px solid #2d4034;color:var(--ink)
+}
+.weather-metrics small,.water-crop-metrics small,.forecast-day small,.forecast-hour small,.evidence-row small{color:#a3b5a8}
+.weather-metrics strong,.water-crop-metrics strong,.evidence-row>strong{color:#e7f0e7}
+.forecast-heading p{color:var(--muted)}
+.forecast-temp{color:#c1dfa4}
+.forecast-day strong{color:#b9d99b}
+.water-crop{border-color:var(--line)}
+.water-crop details p{color:#b4c4b8}
+.simple-bill{border-color:var(--line)}
+.source-list a{border-color:var(--line)}
+.source-list a:hover{color:#b8d99a}
+.action-context summary,.action-more summary{color:#b6d79b}
+.action-more-menu{background:#16231c;border-color:#34483d;box-shadow:0 8px 25px #0005}
+.overview-metric{background:#14211c;border-color:var(--line)}
+.overview-metric>span{color:var(--muted)}
+.overview-shortcuts a,.simple-check>span{color:#b6d99b}
+.simple-check{border-color:var(--line)}
+.simple-bill{border-color:var(--line)}
+.farm-summary p{color:var(--muted)}
+.subscription-note{background:#18271f}
+.setup-prompt{background:#18271f;border:1px solid var(--line)}
+@media(max-width:900px){
+ .sidebar{background:#0d1714}
+ .topbar{background:#0e1815}
+}
+@media(max-width:650px){
+ .content{padding-left:16px;padding-right:16px}
+ .hero{border-radius:10px}
+ .panel{padding:17px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .heading{align-items:flex-start;flex-direction:column}
+ .buttons{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* Shared interaction and readability refinements */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+ outline:2px solid #b7db96;outline-offset:3px
+}
+.btn,.panel,.stat,.scenario-card,.mini-card{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+.btn:not(:disabled):active{transform:translateY(1px)}
+.panel-head h2,.panel h2{color:#e9f2eb}
+small{color:#9aada1}
