@@ -25,3 +25,15 @@ Yield, price, water-use and cost coefficients are illustrative assumptions, not 
 ## Validation path
 
 Collect consented farm histories with FPOs and agronomists; compare against farmer practice and simple baselines on held-out villages and seasons. Evaluate yield and net-margin calibration, downside coverage, water use, affordability, adoption and subgroup error. Report data provenance, missingness, confidence intervals and failure cases before production use.
+
+## Field notebook interface
+
+The farmer-facing interface is organized around stage-specific checks, actual records, and the season model. The crop allocation strip is a proportional schematic, not a satellite view; the crop-detail panel uses a native dialog. Keep sample inputs and modeled outputs visibly distinct from farmer-entered observations. Keep the device-only/cloud privacy status visible, and never suggest that a modeled result is a measured farm outcome.
+
+The visual refinement follows the [Unslop](https://github.com/heydamir/unslop) methodology (Damir Sokolovsky, CC BY 4.0) and adapts the [Astryx design principles](https://astryx.atmeta.com/docs/principles) to the existing vanilla HTML/CSS/JavaScript stack. No React runtime, external font, image service, or UI-package dependency was added. The interface prioritizes useful daily actions and accessible interactions over ornamental animation.
+
+From this GitHub repository root:
+
+- `npm run test:model` checks the deterministic demonstration engine.
+- `npm run test:ui` exercises production render functions and registered form handlers in an isolated Node VM with a mock DOM and no live network or real records. It checks farmer routes, roles, task progress, allocation, unit conversion, single record submissions, language preferences, dialog lifecycle, and selected palette contrast pairs. It does not replace an actual browser test.
+- Before deployment, check the app at 320, 390, 768 and 1440 CSS pixels, including large text, keyboard navigation, modal focus and dismissal, all locales, offline caching after reload, weather failure/retry, and the host-account sync flow. Verify the hosted Worker manifest and migrations in the original deployment workspace.

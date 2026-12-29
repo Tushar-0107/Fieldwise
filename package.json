@@ -6,7 +6,8 @@
     "build:worker": "node scripts/build-worker.mjs",
     "db:generate": "drizzle-kit generate",
     "test:worker": "node scripts/validate-worker.mjs",
-    "test:model": "node scripts/validate-model.mjs"
+    "test:model": "node validate-model.mjs",
+    "test:ui": "node validate-ui.mjs"
   },
   "devDependencies": {
     "drizzle-kit": "0.31.10",
