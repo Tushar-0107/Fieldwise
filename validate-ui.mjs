@@ -10,7 +10,7 @@ const root=dirname(fileURLToPath(import.meta.url));
 const read=name=>readFileSync(join(root,name),'utf8');
 const appSource=read('app.js'),css=read('style.css');
 const handlers=new Map(),windowHandlers=new Map(),storage=new Map(),nodes=new Map();
-let fetches=[];
+let fetches=[],fetchOverride=null;
 class Element {
  constructor(id='',tag='DIV'){this.id=id;this.tagName=tag;this.innerHTML='';this.textContent='';this.attributes=new Map();this.dataset={};this.open=false;this.isConnected=true;this.listeners={};const classes=new Set();this.classList={add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle:(c,on)=>{const val=on??!classes.has(c);val?classes.add(c):classes.delete(c);return val}}}
  setAttribute(k,v){this.attributes.set(k,String(v))}
@@ -34,8 +34,8 @@ const document={
  createTreeWalker:()=>({nextNode:()=>false}),
  addEventListener:(type,fn,opts)=>{if(!handlers.has(type))handlers.set(type,[]);handlers.get(type).push({fn,capture:opts===true})}
 };
-const sandbox={console,document,location:{hash:''},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},navigator:{onLine:true},
- fetch:async (url,options)=>{fetches.push({url,options});return {status:401,ok:false}},
+const sandbox={console,document,location:{hash:''},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{onLine:true},
+ fetch:async (url,options)=>{fetches.push({url,options});return fetchOverride?fetchOverride(url,options):{status:401,ok:false}},
  setTimeout:()=>0,clearTimeout:()=>{},requestAnimationFrame:fn=>fn(),NodeFilter:{SHOW_TEXT:4},
  FormData:class{constructor(form){this.fields=form.fields}get(k){return this.fields[k]??null}[Symbol.iterator](){return Object.entries(this.fields)[Symbol.iterator]()}},
  confirm:()=>true,scrollTo:()=>{},addEventListener:(type,fn)=>{(windowHandlers.get(type)||windowHandlers.set(type,[]).get(type)).push(fn)},matchMedia:()=>({matches:false}),Intl,Date,URL,URLSearchParams,Math
@@ -102,7 +102,7 @@ run('paymentForm(bills[0].id)');
 submit('payment-form',{billId:bills[0].id,amount:'150',date:'2026-12-29',method:'Cash',reference:''});
 bills=JSON.parse(storage.get('fw-bills'));assert.equal(bills[0].payments.length,1);assert.equal(bills[0].payments[0].amount,150);
 route('journal');
-submit('journal-form',{date:'2026-12-29',stage:'before',cost:'100',water:'30',yieldQ:'0',price:'0',note:'Sample entry'});
+submit('journal-form',{date:run('localDateKey()'),stage:'before',cost:'100',water:'30',yieldQ:'0',price:'0',note:'Sample entry'});
 assert.equal(JSON.parse(storage.get('fw-field-log')).length,1);
 route('finance');
 submit('economics-form',{'price-0':'5700','price-1':'2600','price-2':'1500','cost-0':'36000','cost-1':'46000','cost-2':'150000',source:'Test quote',date:'2026-12-29'});
@@ -113,6 +113,91 @@ run("prefs.language='hi';render()");
 assert.equal(document.documentElement.lang,'hi-IN');assert.notEqual(run("translateUI('How estimates work')"),'How estimates work');
 run("prefs.language='en';prefs.largeText=true;render()");
 assert.equal(body.classList.contains('large-text'),true);
+// Experience 2.0: preferences change section order, not farm data.
+run("prefs.largeText=false;render()");route('overview');
+const beforePersonalization=run('JSON.stringify(state)');
+run('personalizeHome()');assert.match(nodes.get('modal').innerHTML,/name="homeFocus"/);
+submit('personalize-home-form',{homeFocus:'records'});
+assert.ok(html().indexOf('id="overview-records"')<html().indexOf('id="overview-today"'));
+assert.equal(JSON.parse(storage.get('fw-prefs')).homeFocus,'records');
+assert.equal(run('JSON.stringify(state)'),beforePersonalization);
+run("personalizeHome()");submit('personalize-home-form',{homeFocus:'plan'});
+assert.ok(html().indexOf('id="overview-plan"')<html().indexOf('id="overview-records"'));
+run("personalizeHome()");submit('personalize-home-form',{homeFocus:'today'});
+assert.ok(html().indexOf('id="overview-today"')<html().indexOf('class="panel season-journey"'));
+const previousStage=run('state.stage');
+run("previewJourney('growing')");
+assert.equal(run('state.stage'),previousStage);assert.match(html(),/data-journey-preview="growing" aria-pressed="true"/);
+assert.match(html(),/aria-current="step"/);
+run("setJourneyStage('growing')");assert.equal(run('state.stage'),'growing');
+assert.equal(JSON.parse(storage.get('fw-context')).stage,'growing');
+assert.match(html(),/Check field moisture before irrigating/);
+run("setJourneyStage('before')");
+// A hypothetical preview must not persist or alter the existing coordinates.
+route('planner');const beforeScenario=run('JSON.stringify(state)'),beforePersisted=storage.get('fw-context'),beforeArea=run('state.area');
+const formArea=run("(state.areaUnit==='acre'?state.area*areaFactor:state.area).toFixed(2)");
+submit('scenario-form',{area:formArea,budget:'300000',water:'8000',risk:'60'});
+assert.equal(run('JSON.stringify(state)'),beforeScenario);
+assert.equal(storage.get('fw-context'),beforePersisted);
+assert.equal(run('currentScenario().context.area'),beforeArea);
+assert.equal(run('!!currentScenario().result.best'),true);
+assert.match(html(),/Preview only · not saved/);
+assert.doesNotMatch(run('scenarioResult(currentScenario())'),/data-crop-index/);
+run('applyScenario()');assert.equal(run('state.budget'),300000);
+assert.equal(JSON.parse(storage.get('fw-context')).water,8000);
+assert.equal(run('currentScenario()'),null);
+submit('scenario-form',{area:formArea,budget:'0',water:'0',risk:'60'});
+assert.match(html(),/No feasible mix under these limits/);
+run('applyScenario()');assert.equal(run('state.budget'),300000);
+submit('scenario-form',{area:formArea,budget:'300000',water:'8000',risk:'60'});
+run("state={...state,stage:'growing'};plan=FW.optimize(state)");
+assert.equal(run('currentScenario()'),null,'changed farm data invalidates draft');
+run("state={...state,stage:'before'};plan=FW.optimize(state);scenarioDraft=null");
+// A blank amount is different from a measured zero. Notes can be searched.
+route('journal');const today=run('localDateKey()');
+submit('journal-form',{date:today,stage:'growing',cost:'0',water:'',yieldQ:'',price:'',note:'Zero measured'});
+let records=JSON.parse(storage.get('fw-field-log'));assert.equal(records.length,2);
+assert.deepEqual(records[0].observedFields,['cost']);assert.equal(records[0].cost,0);
+assert.equal(run('activityTotals(fieldLog).cost.count'),2);
+assert.equal(run('activityTotals(fieldLog).water.count'),1);
+assert.match(run('diaryFacts(fieldLog[0])'),/₹0 spent/);
+assert.doesNotMatch(run('diaryFacts(fieldLog[0])'),/m³ water/);
+assert.match(html(),/All saved entries may cover different dates or seasons/);
+submit('journal-filter-form',{period:'week',stage:'growing',query:'zero measured'});
+assert.equal(run('filteredDiary().length'),1);
+assert.match(html(),/Zero measured/);assert.doesNotMatch(html(),/Sample entry/);
+submit('journal-form',{date:'2099-01-01',stage:'before',cost:'5',note:'Future entry'});
+assert.equal(JSON.parse(storage.get('fw-field-log')).length,2);
+run('removeDiaryEntry(fieldLog[0].id)');assert.equal(run('state.fieldObservationCount'),1);
+assert.equal(JSON.parse(storage.get('fw-field-log')).length,1);
+assert.match(html(),/No records match these filters/);
+assert.match(run('diaryRows(Array.from({length:31},(_,i)=>({...fieldLog[0],id:String(i)})))'),/Show more records/);
+// No external requests: synthetic response checks matching place, recorded zero,
+// missing fields, stale/offline display, failure and cache removal.
+run("state={...state,region:'Test district',profileComplete:true};plan=FW.optimize(state)");route('weather');
+fetchOverride=async url=>{
+ if(url.includes('geocoding-api.open-meteo.com'))return {ok:true,json:async()=>({results:[{name:'Test district',admin1:'Maharashtra',latitude:18,longitude:73}]})};
+ if(url.includes('api.open-meteo.com'))return {ok:true,json:async()=>({current:{temperature_2m:22,weather_code:1,wind_speed_10m:6,precipitation:0,time:today+'T10:00'},daily:{time:[today],temperature_2m_max:[25],temperature_2m_min:[15]},hourly:{time:[today+'T12:00'],temperature_2m:[24]}})};
+ return {status:401,ok:false};
+};
+await run('loadWeather()');assert.equal(run('matchingWeather().data.current.temperature_2m'),22);
+assert.equal(JSON.parse(storage.get('fw-weather-cache-v1')).query,'Test district');
+assert.match(html(),/22°C/);assert.match(html(),/Fetched/);assert.doesNotMatch(html(),/NaN|undefined/);
+sandbox.navigator.onLine=false;assert.match(route('overview'),/Cached forecast · may be outdated/);
+assert.match(html(),/22°C/);sandbox.navigator.onLine=true;
+run("state={...state,region:'Other district'}");assert.doesNotMatch(route('overview'),/22°C/);
+assert.equal(run('matchingWeather()'),null);assert.match(route('weather'),/Clear cached forecast/);
+run("state={...state,region:'Test district'}");route('weather');
+fetchOverride=async()=>({ok:false,status:503});await run('loadWeather()');
+assert.match(html(),/Location lookup unavailable/);assert.match(html(),/22°C/);
+run('clearWeather()');assert.equal(storage.has('fw-weather-cache-v1'),false);
+assert.equal(run('matchingWeather()'),null);fetchOverride=null;
+for(const language of ['mr','hi']){
+ run("prefs.language="+JSON.stringify(language));
+ for(const label of ['Make the home view yours','Your season journey','Preview changes','Plan and recorded activity','Cached forecast · may be outdated'])
+  assert.notEqual(run("translateUI("+JSON.stringify(label)+")"),label,language+' translation for '+label);
+}
+run("prefs.language='en';state={...state,profileComplete:false};render()");
 run("state={...state,budget:0,water:0};plan=FW.optimize(state)");
 assert.match(route('overview'),/constraints need a second look/);
 assert.match(html(),/Today on your farm/,'daily actions remain available for an infeasible model');
@@ -125,4 +210,4 @@ function ratio(a,b){const values=[lum(a),lum(b)].sort((a,b)=>b-a);return (values
 for(const [a,b] of [['#53665a','#fffefa'],['#53665a','#f5f2e9'],['#214d3c','#fffefa'],['#75470d','#fbf1dd'],['#53665a','#eaf1e8']]){
  const result=ratio(a,b);assert.ok(result>=4.5,`${a}/${b}: ${result}`);console.log(`Text contrast ${a} on ${b}: ${result.toFixed(2)}:1`);
 }
-console.log(`UI logic checks passed: ${tested} farmer routes + operator access, crop mix, daily checks, modal lifecycle, locale, model invariance, isolated record submissions and accessibility CSS invariants. No real network or browser layout was tested.`);
+console.log(`UI logic checks passed: ${tested} farmer routes + operator access, crop mix, daily checks, modal lifecycle, locale, model invariance, isolated record submissions, personalization, season stage, preview/apply isolation, diary filtering and observed-zero semantics, mock weather/cache and accessibility CSS invariants. No real network or browser layout was tested.`);

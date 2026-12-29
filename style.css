@@ -465,3 +465,166 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 .btn:active:not(:disabled){background:#dce6d9}
 .btn.primary:active:not(:disabled){background:#163b2e}
+
+/* Experience 2.0 — physical field notebook, quieter than an analytics dashboard.
+   Native versions of Astryx-style selectable cards, stepper, list and split detail panels. */
+.notebook-header{background:var(--surface);border-left:4px solid var(--green);padding:20px 24px;gap:24px}
+.notebook-identity{min-width:0}
+.notebook-identity h2{font-size:clamp(23px,3vw,31px);line-height:1.2;letter-spacing:-.025em}
+.notebook-identity p{margin-top:6px}
+.notebook-date{color:var(--muted);font-size:13px;margin-top:10px}
+.notebook-crop{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:14px;color:var(--muted)}
+.notebook-crop strong{font-weight:700;color:var(--green)}
+.notebook-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch;flex-shrink:0}
+.start-buttons{justify-content:flex-start;margin:12px 0;gap:8px}
+.panel+.panel,.panel+.diary-grid,.panel+.overview-shortcuts,.field-season-grid+.panel{margin-top:16px}
+.layout-options{border:0;padding:0;margin:0;display:grid;gap:12px;min-width:0}
+.layout-options legend{font-size:14px;font-weight:700;margin-bottom:10px}
+.layout-option{position:relative;display:grid;grid-template-columns:18px 40px minmax(0,1fr);align-items:center;gap:12px;padding:16px;border:1px solid #809186;border-radius:var(--radius-panel);background:var(--surface);cursor:pointer;min-height:72px;text-align:left}
+.layout-option:has(input:checked){background:var(--green-soft);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.layout-option:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.layout-option input[type=radio]{appearance:auto;width:18px;height:18px;min-width:18px;min-height:18px;margin:0;padding:0;accent-color:var(--green);border:0;box-shadow:none;background:transparent}
+.layout-option strong,.layout-option small{display:block}
+.layout-option strong{font-size:15px;color:var(--ink)}
+.layout-option small{font-size:13px;margin-top:3px}
+.layout-symbol{width:40px;height:40px;display:grid;place-items:center;background:#edf1e8;border-radius:var(--radius-control);color:var(--green)}
+#personalize-home-form>.tiny{margin:16px 0}
+.season-journey{margin-bottom:20px;padding:20px}
+.season-journey .panel-head{margin-bottom:12px}
+.journey-steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0;margin:0;position:relative}
+.journey-steps li{min-width:0;position:relative}
+.journey-steps button{width:100%;height:100%;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;text-align:center;padding:10px 6px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:var(--radius-panel);font-size:13px;font-weight:650;line-height:1.35;overflow-wrap:anywhere;transition:background-color 150ms ease,border-color 150ms ease}
+.journey-symbol{display:grid;place-items:center;width:42px;height:42px;border:1px solid #8c9a8b;background:#f1f3ec;color:var(--green);border-radius:50%;position:relative;z-index:1}
+.journey-steps li:not(:last-child)::after{content:'';position:absolute;top:31px;left:calc(50% + 23px);right:calc(-50% + 15px);height:1px;background:#c2cfc1;pointer-events:none}
+.journey-steps button[aria-current=step] .journey-symbol{color:white;background:var(--green);border-color:var(--green)}
+.journey-steps button[aria-current=step]{color:var(--green)}
+.journey-steps button[aria-pressed=true]{background:var(--green-soft);border-color:#97ad98;color:var(--green)}
+.journey-steps button:hover{background:#edf2e9}
+.journey-steps button small{font-size:11px;line-height:1.2;color:var(--green)}
+.journey-detail{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.journey-detail>div{min-width:0}
+.journey-detail p{margin-top:4px}
+.journey-detail>.btn{flex:none}
+.season-journey+section.panel{margin-top:16px}
+#overview-today .field-check-actions .btn.primary:not(:disabled):active{background:#163b2e}
+#overview-today .field-check-copy h3{letter-spacing:0}
+.weather-snapshot{justify-items:stretch;gap:8px}
+.weather-snapshot-main{display:flex;align-items:center;gap:12px}
+.weather-snapshot-main>div{display:grid;gap:0;line-height:1.2}
+.weather-snapshot-main strong{font-size:30px;letter-spacing:-.03em;color:var(--green);font-variant-numeric:tabular-nums}
+.weather-snapshot-main>div span{font-size:14px;color:var(--muted)}
+.weather-snapshot .badge{justify-self:start}
+.weather-snapshot .metric-list div{padding:8px 0}
+.weather-snapshot>.btn{justify-self:start}
+.forecast-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.forecast-heading>div:first-child{min-width:0;overflow-wrap:anywhere}
+.forecast-heading h2{margin:8px 0 4px}
+.forecast-main-value{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.forecast-symbol,.forecast-day-icon{color:var(--water-fill)}
+.forecast-main-value .forecast-temp{font-family:var(--font);font-size:clamp(32px,5vw,48px);color:var(--green);line-height:1.1}
+.forecast-day-icon{margin:10px 0 4px}
+.forecast-days,.forecast-hour-grid{min-width:0}
+.forecast-day{background:var(--surface);border-color:var(--line);border-radius:var(--radius-control);min-width:0}
+.forecast-day small,.forecast-hour small{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.forecast-day .plain-details summary{font-size:13px}
+.weather-source-panel p{margin:10px 0}
+.diary-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:16px;margin:0 0 16px}
+.diary-grid .panel{margin:0}
+.diary-save{margin-top:16px}
+.activity-context{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.activity-context strong{font-weight:700;color:var(--ink)}
+.activity-row{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.activity-row h3{margin-bottom:2px}
+.activity-row .tiny{margin-top:2px}
+.activity-label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;color:var(--muted)}
+.activity-label strong{color:var(--ink);font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;text-align:right;min-width:0}
+.activity-track{height:9px;background:var(--track);border-radius:4px;overflow:hidden}
+.activity-track span{display:block;height:100%;border-radius:inherit}
+.activity-track .recorded-fill{background:var(--green)}
+.activity-track .modeled-fill{background:var(--water-fill)}
+.activity-empty{padding:16px 0;text-align:left}
+.activity-empty .btn{margin-top:12px}
+.recent-diary-row{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.recent-diary-row:first-child{padding-top:0}
+.recent-diary-row>div:first-child{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.recent-diary-row p{overflow-wrap:anywhere}
+.recent-diary-row .journal-facts{margin:0}
+.journal-filters{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1fr) minmax(140px,1.25fr) auto;align-items:end;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.journal-filters>div{min-width:0}
+.journal-filters label{display:block;font-size:14px;margin-bottom:6px;font-weight:600}
+.journal-filter-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#diary-count{margin:12px 0}
+.diary-list{display:grid;gap:8px}
+.diary-entry{border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0}
+.diary-entry:last-child{border-bottom:0}
+.diary-entry .journal-entry-top small{display:block;margin-top:4px}
+.diary-entry .journal-entry-top .btn{min-width:44px}
+.diary-entry p{white-space:pre-wrap;overflow-wrap:anywhere}
+.planner-priority{margin-bottom:16px}
+.planner-priority h2{font-size:16px;margin-bottom:4px}
+.planner-priority p{margin-bottom:12px}
+.planner-priority .tabs{margin-bottom:0}
+.planner-return{display:grid;gap:6px;padding:16px;background:var(--green-soft);border-radius:var(--radius-panel);color:var(--green)}
+.planner-return span{font-size:13px;color:var(--green)}
+.planner-return strong{font-size:clamp(21px,2.5vw,29px);letter-spacing:-.02em;line-height:1.23;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.scenario-workbench{margin:0 0 16px}
+.scenario-form .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.scenario-form .start-buttons{margin-bottom:0}
+.scenario-result{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.scenario-placeholder{background:var(--green-soft);padding:16px;border-radius:var(--radius-control)}
+.scenario-result-head h3{margin-bottom:4px}
+.scenario-preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:16px;align-items:start}
+.scenario-preview-grid .field-strip-segment{transform-origin:0 50%;animation:field-preview 260ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes field-preview{from{opacity:.5;transform:scaleX(.9)}to{opacity:1;transform:scaleX(1)}}
+.preview-crop{grid-template-columns:minmax(0,1fr) auto;cursor:default}
+.preview-crop:hover{background:transparent}
+.scenario-table .table-wrap th,.scenario-table .table-wrap td{font-size:13px;white-space:normal;text-align:left}
+.scenario-table td:last-child{color:var(--green);font-variant-numeric:tabular-nums}
+.scenario-table p{margin-top:12px}
+.scenario-apply{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px;margin-top:16px;border:1px solid #b0c2ad;background:var(--green-soft);border-radius:var(--radius-panel)}
+.scenario-apply .btn{flex:none}
+.scenario-workbench .notice{display:block}
+.scenario-metrics small{font-size:12px;color:var(--muted)}
+.scenario-option{min-width:0}
+.scenario-crop-mix{overflow-wrap:anywhere}
+.scenario-option-title span:first-child{font-size:15px}
+.field-strip-segment{background-image:repeating-linear-gradient(152deg,transparent 0,transparent 13px,rgba(255,255,255,.20) 13px,rgba(255,255,255,.20) 15px)}
+#toast{font-size:14px;max-width:calc(100vw - 24px);width:max-content;padding:14px 16px;line-height:1.45}
+@media(max-width:1100px){
+ .diary-grid{grid-template-columns:minmax(0,1fr)}
+ .journal-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .scenario-preview-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .notebook-header{padding:16px;gap:16px}
+ .notebook-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .notebook-actions .btn{width:100%}
+ .journey-steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .journey-steps button{padding:8px 2px;font-size:12px;min-height:104px;gap:4px}
+ .journey-symbol{width:38px;height:38px}
+ .journey-steps li:not(:last-child)::after{top:28px;left:calc(50% + 20px);right:calc(-50% + 17px)}
+ .journey-steps button small{font-size:10px}
+ .journey-detail{align-items:start;flex-direction:column}
+ .journey-detail .btn{width:auto}
+ .diary-grid .panel{padding:16px}
+ .layout-option{grid-template-columns:18px 32px minmax(0,1fr);gap:8px;padding:12px}
+ .layout-symbol{width:32px;height:32px}
+ .scenario-form .form-grid{grid-template-columns:1fr}
+ .scenario-apply{align-items:start;flex-direction:column}
+ .scenario-apply .btn{width:100%;white-space:normal}
+ .weather-metrics,.forecast-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #toast{bottom:86px}
+}
+@media(max-width:420px){
+ .notebook-actions,.journal-filters{grid-template-columns:1fr}
+ .journey-steps{grid-template-columns:1fr}
+ .journey-steps button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:44px;padding:7px 10px;text-align:left;font-size:14px}
+ .journey-steps li:not(:last-child)::after{display:none}
+ .journey-steps button small{margin-left:auto;font-size:11px;text-align:right}
+ .journey-symbol{width:34px;height:34px;flex:none}
+ .season-journey .panel-head p{font-size:13px}
+ .forecast-heading .forecast-main-value{gap:8px}
+ .forecast-day .plain-details{padding:5px}
+}
+.large-text .journey-steps button,.large-text .activity-label,.large-text .journal-filters label,.large-text .journal-entry-top,.large-text .scenario-table td,.large-text .scenario-table th,.large-text .layout-option small{font-size:1em}
+@media(prefers-reduced-motion:reduce){.scenario-preview-grid .field-strip-segment{animation:none}.journey-steps button{transition:none}}
