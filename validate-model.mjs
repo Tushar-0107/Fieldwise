@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
-await import('../web/engine.js?model-validation');
+const enginePath = new URL('./engine.js?model-validation', import.meta.url);
+try { await import(enginePath.href); } catch (error) {
+  if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+  await import('../web/engine.js?model-validation');
+}
 const FW = globalThis.FW;
 
 const base = { ...FW.defaults };
